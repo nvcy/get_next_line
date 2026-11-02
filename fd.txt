@@ -1,0 +1,6 @@
+A static variable in C is a variable declared using the static 
+keyword. It retains its value throughout the execution of the program,
+even after the function in which it is declared has finished executing.
+
+Unlike normal local variables, static local variables are initialized
+only once and preserve their values between function calls.
