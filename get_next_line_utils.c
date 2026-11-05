@@ -74,7 +74,7 @@ char    *line_getter(char *s, int pos)
         if (!line)
             return (NULL);
         i = 0;
-        while (*s)
+        while (*s && s != &(s[pos]))
         {
             line[i] = *s;
             i++;
