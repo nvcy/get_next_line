@@ -4,12 +4,13 @@
 
 int main()
 {
-    int fd = open("fd.txt",O_RDONLY,444);
-    printf("%s\n",get_next_line(25715));
-    printf("%s\n",get_next_line(3735587));
-    printf("%s\n",get_next_line(21218798));
-    printf("%s\n",get_next_line(fd));
-    printf("%s\n",get_next_line(fd));
-    printf("%s\n",get_next_line(fd));
-    printf("%s\n",get_next_line(fd));
+    char    *buffer[1324];
+    int fd = open("fd.txt",O_RDONLY);
+    char *s;
+    while ((s = get_next_line(fd)) != NULL)
+    {
+        printf("%s", s);
+        free(s);
+    }
+    close(fd);
 }

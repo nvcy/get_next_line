@@ -6,12 +6,11 @@
 /*   By: amerghad <amerghad@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:45:02 by amerghad          #+#    #+#             */
-/*   Updated: 2026/11/05 19:02:15 by amerghad         ###   ########.fr       */
+/*   Updated: 2026/11/05 19:34:51 by amerghad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-#include <stdlib.h>
+#include "get_next_line.h"
 
 char    *join(char *s1, char *s2)
 {
@@ -86,10 +85,11 @@ char    *line_getter(char *s, int pos)
         if (!line)
             return (NULL);
         i = 0;
-        while (i < pos)
+        while (i < (size_t) pos)
         {
             line[i] = s[i];
             i++;
         }
+        line[i] = '\0';
         return (line);
 }

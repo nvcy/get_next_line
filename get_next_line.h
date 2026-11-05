@@ -6,19 +6,20 @@
 /*   By: amerghad <amerghad@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:41:06 by amerghad          #+#    #+#             */
-/*   Updated: 2026/11/05 18:48:20 by amerghad         ###   ########.fr       */
+/*   Updated: 2026/11/05 19:17:54 by amerghad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
-#ifndef GET_NEXT_LINE
-# define GET_NEXT_LINE
+#ifndef GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
 
-# include <stdlib.h>
-# include <fcntl.h>
 #ifndef BUFFER_SIZE
 #define BUFFER_SIZE 42
 #endif
+# include <stdlib.h>
+# include <unistd.h>
+
 char	*get_next_line(int fd);
 char	*buffer_read(int fd,int size);
 char    *join(char *s1, char *s2);
