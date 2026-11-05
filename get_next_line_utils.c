@@ -40,18 +40,28 @@ char    *buffer_read(int fd, int BUFFER_SIZE)
         return (NULL);
     bytes = read(fd,BUFFER,BUFFER_SIZE);
     if (bytes <= 0)
+	{
+		free(BUFFER);
         return (NULL);
+	}
     BUFFER[bytes] = '\0';
     return (NULL);
 }
 
 int  strchr(char *s, char c)
 {
+    int	i;
+
+	i = 0;
     while (s[i])
-    {
+	{
+	
         if (s[i]==c)
-            return (i);
-    }
+			return (i);
+		i++;
+	}
+	if (c == '\0')
+        return (i);
     return (-1);
 }
 
