@@ -1,5 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: amerghad <amerghad@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/05 18:45:02 by amerghad          #+#    #+#             */
+/*   Updated: 2026/11/05 19:02:15 by amerghad         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 
+#include <stdlib.h>
 
 char    *join(char *s1, char *s2)
 {
@@ -30,25 +42,25 @@ char    *join(char *s1, char *s2)
     return (s_joined);
 }
 
-char    *buffer_read(int fd, int BUFFER_SIZE)
+char    *buffer_read(int fd, int size)
 {
     char    *BUFFER;
     int     bytes;
 
-    BUFFER = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+    BUFFER = malloc(sizeof(char) * (size + 1));
     if (!BUFFER)
         return (NULL);
-    bytes = read(fd,BUFFER,BUFFER_SIZE);
+    bytes = read(fd,BUFFER,size);
     if (bytes <= 0)
 	{
 		free(BUFFER);
         return (NULL);
 	}
     BUFFER[bytes] = '\0';
-    return (NULL);
+    return (BUFFER);
 }
 
-int  strchr(char *s, char c)
+int  ft_strchr(char *s, char c)
 {
     int	i;
 
@@ -74,11 +86,10 @@ char    *line_getter(char *s, int pos)
         if (!line)
             return (NULL);
         i = 0;
-        while (*s && s != &(s[pos]))
+        while (i < pos)
         {
-            line[i] = *s;
+            line[i] = s[i];
             i++;
-            s++;
         }
         return (line);
 }

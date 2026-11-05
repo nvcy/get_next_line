@@ -5,5 +5,11 @@
 int main()
 {
     int fd = open("fd.txt",O_RDONLY,444);
-    get_next_line(fd);
+    printf("%s\n",get_next_line(25715));
+    printf("%s\n",get_next_line(3735587));
+    printf("%s\n",get_next_line(21218798));
+    printf("%s\n",get_next_line(fd));
+    printf("%s\n",get_next_line(fd));
+    printf("%s\n",get_next_line(fd));
+    printf("%s\n",get_next_line(fd));
 }
