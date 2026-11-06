@@ -4,13 +4,13 @@
 
 int main()
 {
-    char    *buffer[1324];
+    char    *buffer[BUFFER_SIZE];
     int fd = open("fd.txt",O_RDONLY);
     char *s;
-    while ((s = get_next_line(fd)) != NULL)
-    {
-        printf("%s", s);
-        free(s);
-    }
+	while((s = get_next_line(fd)) != NULL)
+	{
+		printf("%s",s);
+		free(s);
+	}
     close(fd);
 }
