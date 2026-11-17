@@ -5,86 +5,98 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: amerghad <amerghad@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/05 18:45:07 by amerghad          #+#    #+#             */
-/*   Updated: 2026/11/06 18:21:02 by amerghad         ###   ########.fr       */
+/*   Created: 2026/11/10 12:32:52 by amerghad          #+#    #+#             */
+/*   Updated: 2026/11/17 17:09:02 by amerghad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-
 #include "get_next_line.h"
 
-static int	fill_keeper(int fd, char **s)
+static int	find_newline(char *s)
 {
-	char	*dataholder;
-	char	*tempkeeper;
+	int	i;
 
-	while (ft_strchr(*s, '\n') == -1)
+	i = 0;
+	if (!s)
+		return (0);
+	while (s[i])
 	{
-		dataholder = buffer_read(fd, BUFFER_SIZE);
-		if (!dataholder)
-			return (0);
-		tempkeeper = join(*s, dataholder);
-		free(dataholder);
-		if (!tempkeeper)
-			return (-1);
-		free(*s);
-		*s = tempkeeper;
+		if (s[i] == '\n')
+			return (1);
+		i++;
 	}
-	return (1);
+	return (0);
 }
 
-static char	*extract_line(char **s)
+int	buffer_read(int fd, char **keeper)
 {
-	size_t	pos;
-	char	*line;
+	char	*temples;
+	char	*joined;
+	int		n_bytes;
+
+	temples = malloc(BUFFER_SIZE + 1);
+	if (!temples)
+		return (-1);
+	n_bytes = read(fd, temples, BUFFER_SIZE);
+	if (n_bytes <= 0)
+		return (free(temples), n_bytes);
+	temples[n_bytes] = '\0';
+	joined = joinstr(*keeper, temples);
+	free(temples);
+	if (!joined)
+		return (-1);
+	free(*keeper);
+	*keeper = joined;
+	return (n_bytes);
+}
+
+char	*extractline(char *s, int end)
+{
+	size_t	i;
+
+	if (!s || !*s)
+		return (NULL);
+	if (end == 0)
+		return (ft_substr(s, ft_strlen(s) - 1));
+	i = 0;
+	while (s[i] && s[i] != '\n')
+		i++;
+	if (s[i] == '\n')
+		return (ft_substr(s, i));
+	return (ft_substr(s, i - 1));
+}
+
+static char	*update_keeper(char *s)
+{
+	size_t	i;
 	char	*remaining;
 
-	pos = 0;
-	while ((*s)[pos] && (*s)[pos] != '\n')
-		pos++;
-	if ((*s)[pos] == '\n')
-		pos++;
-	line = line_getter(*s, pos);
-	if (!line)
-		return (NULL);
-	remaining = join(NULL, *s + pos);
-	if (!remaining)
-	{
-		free(line);
-		return (NULL);
-	}
-	free(*s);
-	*s = remaining;
-	return (line);
+	i = 0;
+	while (s[i] && s[i] != '\n')
+		i++;
+	if (!s[i] || !s[i + 1])
+		return (free(s), NULL);
+	remaining = ft_substr(s + i + 1, ft_strlen(s + i + 1) - 1);
+	free(s);
+	return (remaining);
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*keeper;
 	char		*line;
-	int			result;
+	int			end;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	result = fill_keeper(fd, &keeper);
-	if (result == -1)
-	{
-		free(keeper);
-		keeper = NULL;
-		return (NULL);
-	}
-	if (!keeper || !keeper[0])
-	{
-		free(keeper);
-		keeper = NULL;
-		return (NULL);
-	}
-	line = extract_line(&keeper);
+	end = 1;
+	while (end > 0 && !find_newline(keeper))
+		end = buffer_read(fd, &keeper);
+	if (end == -1)
+		return (free(keeper), keeper = NULL, NULL);
+	line = extractline(keeper, end);
 	if (!line)
-	{
-		free(keeper);
-		keeper = NULL;
-	}
+		return (NULL);
+	keeper = update_keeper(keeper);
 	return (line);
 }

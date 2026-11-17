@@ -5,94 +5,73 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: amerghad <amerghad@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/05 18:45:02 by amerghad          #+#    #+#             */
-/*   Updated: 2026/11/06 18:21:40 by amerghad         ###   ########.fr       */
+/*   Created: 2026/11/04 17:26:06 by amerghad          #+#    #+#             */
+/*   Updated: 2026/11/17 16:39:53 by amerghad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "get_next_line.h"
 
-char	*join(char *s1, char *s2)
+static size_t	ft_strcpy(char *dst, char *src, size_t dststart)
 {
 	size_t	i;
-	size_t	j;
-	char	*joined;
 
-	if (!s1)
-		s1 = "";
-	if (!s2)
-		s2 = "";
 	i = 0;
-	j = 0;
-	while (s1[i])
-		i++;
-	while (s2[j])
-		j++;
-	joined = malloc(sizeof(char) * (i + j + 1));
-	if (!joined)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (s1[i])
+	if (!dst || !src)
+		return (0);
+	while (src[i])
 	{
-		joined[i] = s1[i];
+		dst[dststart + i] = src[i];
 		i++;
 	}
-	while (s2[j])
-		joined[i++] = s2[j++];
-	joined[i] = '\0';
+	dst[dststart + i] = '\0';
+	return (dststart + i);
+}
+
+size_t	ft_strlen(char *s)
+{
+	size_t	i;
+
+	i = 0;
+	if (!s)
+		return (0);
+	while (s[i])
+		i++;
+	return (i);
+}
+
+char	*joinstr(char *s1, char *s2)
+{
+	size_t	lens1;
+	size_t	lens2;
+	char	*joined;
+
+	lens1 = ft_strlen(s1);
+	lens2 = ft_strlen(s2);
+	joined = malloc(lens1 + lens2 + 1);
+	if (!joined)
+		return (NULL);
+	ft_strcpy(joined, s1, 0);
+	ft_strcpy(joined, s2, lens1);
 	return (joined);
 }
 
-char	*buffer_read(int fd, int size)
+char	*ft_substr(char *s, size_t end)
 {
-	char	*buffer;
-	int		bytes;
-
-	buffer = malloc(sizeof(char) * (size + 1));
-	if (!buffer)
-		return (NULL);
-	bytes = read(fd, buffer, size);
-	if (bytes <= 0)
-	{
-		free(buffer);
-		return (NULL);
-	}
-	buffer[bytes] = '\0';
-	return (buffer);
-}
-
-int	ft_strchr(char *s, char c)
-{
-	int	i;
-
-	if (!s)
-		return (-1);
-	i = 0;
-	while (s[i])
-	{
-		if (s[i] == c)
-			return (i);
-		i++;
-	}
-	return (-1);
-}
-
-char	*line_getter(char *s, size_t pos)
-{
-	char	*line;
+	char	*subed;
 	size_t	i;
 
-	line = malloc(sizeof(char) * (pos + 1));
-	if (!line)
+	if (!s)
+		return (NULL);
+	subed = malloc(end + 2);
+	if (!subed)
 		return (NULL);
 	i = 0;
-	while (i < pos)
+	while (s[i] && i <= end)
 	{
-		line[i] = s[i];
+		subed[i] = s[i];
 		i++;
 	}
-	line[i] = '\0';
-	return (line);
+	subed[i] = '\0';
+	return (subed);
 }

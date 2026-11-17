@@ -1,10 +1,16 @@
-NAME = getnextline.a
+
+NAME = get_next_line.a
 
 CC = cc
 FLAGS = -Wall -Wextra -Werror
 
-SRC = get_next_line.c get_next_line_utils.c
-OBJ = $(SRC:.c=.o)
+MANDATORY = get_next_line.c get_next_line_utils.c
+BONUS = get_next_line_bonus.c get_next_line_utils_bonus.c
+
+MANDATORYOBJ = $(MANDATORY:.c=.o)
+BONUS_OBJ = $(BONUS:.c=.o)
+
+OBJ = $(MANDATORYOBJ) $(BONUS_OBJ)
 
 all: $(NAME)
 
